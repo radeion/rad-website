@@ -74,3 +74,14 @@ npm run dev
 npm run lint
 npm run build
 ```
+
+## Quality checks
+
+Use Node.js 24 LTS for local development and CI. Run `npm ci` to install the locked dependencies.
+
+- `npm run check` runs ESLint, Prettier, TypeScript, and the coverage suite.
+- `npm run format` applies Prettier formatting.
+- `npm test` runs the suite once. `npm run test:watch` reruns tests as files change.
+- `npm run test:coverage` enforces 100% line coverage and at least 98% statement, branch, and function coverage across `src/**/*.{ts,tsx}`. Each API handler and email module also has a 98% minimum for all four metrics. Open `coverage/index.html` for the report.
+
+GitHub Actions runs the quality checks and builds the site on pull requests and pushes to `main`. Tests mock the email provider and local submission storage, so they run without Resend credentials or real email delivery.

@@ -28,7 +28,10 @@ async function saveDemoRequestLocally(record: unknown) {
     existing.push(record);
     await fs.writeFile(storagePath, `${JSON.stringify(existing, null, 2)}\n`);
   } catch (error) {
-    console.warn("Unable to save demo request JSON locally. Continuing with email delivery.", error);
+    console.warn(
+      "Unable to save demo request JSON locally. Continuing with email delivery.",
+      error,
+    );
   }
 }
 
@@ -46,19 +49,33 @@ export async function POST(request: Request) {
       problem: String(body.problem ?? "").trim(),
     };
 
-    if (!record.name || !record.email || !record.organization || !record.role || !record.segment || !record.problem) {
-      return NextResponse.json({ error: "All demo request fields are required." }, { status: 400 });
+    if (
+      !record.name ||
+      !record.email ||
+      !record.organization ||
+      !record.role ||
+      !record.segment ||
+      !record.problem
+    ) {
+      return NextResponse.json(
+        { error: "All demo request fields are required." },
+        { status: 400 },
+      );
     }
 
     if (!isValidEmail(record.email)) {
-      return NextResponse.json({ error: "Enter a valid work email address." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Enter a valid work email address." },
+        { status: 400 },
+      );
     }
 
     await saveDemoRequestLocally(record);
 
     await sendFormEmail({
       subject: "New demo request",
-      intro: "A visitor submitted the demo request form on the Radeion.ai website.",
+      intro:
+        "A visitor submitted the demo request form on the Radeion.ai website.",
       replyTo: record.email,
       fields: [
         { label: "Name", value: record.name },
@@ -74,7 +91,8 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true, id: record.id });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unable to save demo request.";
+    const message =
+      error instanceof Error ? error.message : "Unable to save demo request.";
     console.error("Demo request failed", error);
     return NextResponse.json({ error: message }, { status: 500 });
   }

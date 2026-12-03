@@ -11,7 +11,14 @@ type FlashMessageProps = {
   type: "success" | "error";
 };
 
-export function FlashMessage({ closeSignal = 0, duration = 5000, message, onDismiss, title, type }: FlashMessageProps) {
+export function FlashMessage({
+  closeSignal = 0,
+  duration = 5000,
+  message,
+  onDismiss,
+  title,
+  type,
+}: FlashMessageProps) {
   const [isVisible, setIsVisible] = useState(true);
   const hasMounted = useRef(false);
 
@@ -45,7 +52,13 @@ export function FlashMessage({ closeSignal = 0, duration = 5000, message, onDism
   }, [isVisible, onDismiss]);
 
   return (
-    <div className="flash-message" data-state={isVisible ? "open" : "closed"} data-type={type} role="status" aria-live="polite">
+    <div
+      className="flash-message"
+      data-state={isVisible ? "open" : "closed"}
+      data-type={type}
+      role="status"
+      aria-live="polite"
+    >
       <span className="flash-message-icon" aria-hidden>
         {type === "success" ? "✓" : "!"}
       </span>
@@ -53,7 +66,12 @@ export function FlashMessage({ closeSignal = 0, duration = 5000, message, onDism
         <strong>{title}</strong>
         <span>{message}</span>
       </span>
-      <button className="flash-message-close" type="button" aria-label="Close message" onClick={() => setIsVisible(false)}>
+      <button
+        className="flash-message-close"
+        type="button"
+        aria-label="Close message"
+        onClick={() => setIsVisible(false)}
+      >
         ×
       </button>
     </div>

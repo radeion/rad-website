@@ -9,7 +9,9 @@ function readTheme(): Theme {
   const savedTheme = window.localStorage.getItem("radeion-theme");
   if (savedTheme === "light" || savedTheme === "dark") return savedTheme;
 
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches
+    ? "dark"
+    : "light";
 }
 
 function applyTheme(nextTheme: Theme) {

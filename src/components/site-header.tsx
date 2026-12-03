@@ -5,8 +5,14 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 import site from "@/data/site.json";
 
-const productLinks = site.products.map(({ name, slug }) => ({ label: name, href: `/products/${slug}` }));
-const solutionLinks = site.solutions.map(({ name, slug }) => ({ label: name, href: `/solutions/${slug}` }));
+const productLinks = site.products.map(({ name, slug }) => ({
+  label: name,
+  href: `/products/${slug}`,
+}));
+const solutionLinks = site.solutions.map(({ name, slug }) => ({
+  label: name,
+  href: `/solutions/${slug}`,
+}));
 const resourceLinks = [
   { label: "Resource center", href: "/resources" },
   { label: "Security", href: "/security" },
@@ -29,31 +35,71 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[color-mix(in_srgb,var(--surface)_88%,transparent)] backdrop-blur-xl">
       <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-3 px-4 py-3 sm:px-5">
-        <Link href="/" className="flex items-center gap-3" aria-label="Radeion home">
-          <Image src="/radeion-wordmark.png" alt="Radeion.ai logo" width={255} height={58} priority className="theme-logo h-8 w-auto object-contain sm:h-10" />
+        <Link
+          href="/"
+          className="flex items-center gap-3"
+          aria-label="Radeion home"
+        >
+          <Image
+            src="/radeion-wordmark.png"
+            alt="Radeion.ai logo"
+            width={255}
+            height={58}
+            priority
+            className="theme-logo h-8 w-auto object-contain sm:h-10"
+          />
         </Link>
 
-        <nav className="hidden items-center gap-1 lg:flex" aria-label="Main navigation">
-          <Link className="nav-trigger" href="/">Home</Link>
+        <nav
+          className="hidden items-center gap-1 lg:flex"
+          aria-label="Main navigation"
+        >
+          <Link className="nav-trigger" href="/">
+            Home
+          </Link>
 
           <div className="nav-group">
-            <Link className="nav-trigger" href="/products">Products <span aria-hidden>▾</span></Link>
-            <MegaMenu title="Products" kicker="Intelligence modules" items={productLinks} />
+            <Link className="nav-trigger" href="/products">
+              Products <span aria-hidden>▾</span>
+            </Link>
+            <MegaMenu
+              title="Products"
+              kicker="Intelligence modules"
+              items={productLinks}
+            />
           </div>
 
           <div className="nav-group">
-            <Link className="nav-trigger" href="/solutions">Solutions <span aria-hidden>▾</span></Link>
-            <MegaMenu title="Solutions" kicker="By organization" items={solutionLinks} />
+            <Link className="nav-trigger" href="/solutions">
+              Solutions <span aria-hidden>▾</span>
+            </Link>
+            <MegaMenu
+              title="Solutions"
+              kicker="By organization"
+              items={solutionLinks}
+            />
           </div>
 
           <div className="nav-group">
-            <Link className="nav-trigger" href="/resources">Resources <span aria-hidden>▾</span></Link>
-            <MegaMenu title="Resources" kicker="Research and trust" items={resourceLinks} />
+            <Link className="nav-trigger" href="/resources">
+              Resources <span aria-hidden>▾</span>
+            </Link>
+            <MegaMenu
+              title="Resources"
+              kicker="Research and trust"
+              items={resourceLinks}
+            />
           </div>
 
           <div className="nav-group">
-            <Link className="nav-trigger" href="/company">Company <span aria-hidden>▾</span></Link>
-            <MegaMenu title="Company" kicker="About Radeion" items={companyLinks} />
+            <Link className="nav-trigger" href="/company">
+              Company <span aria-hidden>▾</span>
+            </Link>
+            <MegaMenu
+              title="Company"
+              kicker="About Radeion"
+              items={companyLinks}
+            />
           </div>
         </nav>
 
@@ -69,7 +115,15 @@ export function SiteHeader() {
   );
 }
 
-function MegaMenu({ title, kicker, items }: { title: string; kicker: string; items: MenuItem[] }) {
+function MegaMenu({
+  title,
+  kicker,
+  items,
+}: {
+  title: string;
+  kicker: string;
+  items: MenuItem[];
+}) {
   return (
     <div className="mega-menu">
       <div className="mega-menu-inner">

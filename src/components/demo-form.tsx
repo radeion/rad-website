@@ -9,7 +9,7 @@ const initialState = {
   organization: "",
   role: "",
   segment: "Payer / health plan",
-  problem: ""
+  problem: "",
 };
 
 type DemoFormState = typeof initialState;
@@ -53,7 +53,9 @@ export function DemoForm() {
   const [form, setForm] = useState(initialState);
   const [errors, setErrors] = useState<DemoFormErrors>({});
   const [dismissSignal, setDismissSignal] = useState(0);
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [status, setStatus] = useState<
+    "idle" | "submitting" | "success" | "error"
+  >("idle");
   const [errorMessage, setErrorMessage] = useState("");
 
   function dismissFlash() {
@@ -96,7 +98,7 @@ export function DemoForm() {
         role: form.role.trim(),
         segment: form.segment,
         problem: form.problem.trim(),
-      })
+      }),
     });
     if (response.ok) {
       setStatus("success");
@@ -106,42 +108,131 @@ export function DemoForm() {
     }
 
     const result = await response.json().catch(() => ({ error: "" }));
-    setErrorMessage(result.error || "Please check the email setup and try again.");
+    setErrorMessage(
+      result.error || "Please check the email setup and try again.",
+    );
     setStatus("error");
   }
 
   return (
     <form className="card grid gap-4 p-6" onSubmit={submit}>
-      <Field error={errors.name} label="Name" value={form.name} onChange={(value) => updateField("name", value)} required />
-      <Field error={errors.email} label="Work email" type="email" value={form.email} onChange={(value) => updateField("email", value)} required />
-      <Field error={errors.organization} label="Organization" value={form.organization} onChange={(value) => updateField("organization", value)} required />
-      <Field error={errors.role} label="Role" value={form.role} onChange={(value) => updateField("role", value)} required />
+      <Field
+        error={errors.name}
+        label="Name"
+        value={form.name}
+        onChange={(value) => updateField("name", value)}
+        required
+      />
+      <Field
+        error={errors.email}
+        label="Work email"
+        type="email"
+        value={form.email}
+        onChange={(value) => updateField("email", value)}
+        required
+      />
+      <Field
+        error={errors.organization}
+        label="Organization"
+        value={form.organization}
+        onChange={(value) => updateField("organization", value)}
+        required
+      />
+      <Field
+        error={errors.role}
+        label="Role"
+        value={form.role}
+        onChange={(value) => updateField("role", value)}
+        required
+      />
       <label className="grid gap-2 text-sm font-bold">
         Segment
-        <select className="form-field" required value={form.segment} onChange={(event) => updateField("segment", event.target.value)}>
-          {["Payer / health plan", "Health system", "ACO / value-based care", "Employer", "Government / Medicaid"].map((option) => <option key={option}>{option}</option>)}
+        <select
+          className="form-field"
+          required
+          value={form.segment}
+          onChange={(event) => updateField("segment", event.target.value)}
+        >
+          {[
+            "Payer / health plan",
+            "Health system",
+            "ACO / value-based care",
+            "Employer",
+            "Government / Medicaid",
+          ].map((option) => (
+            <option key={option}>{option}</option>
+          ))}
         </select>
-        {errors.segment && <span className="field-error">{errors.segment}</span>}
+        {errors.segment && (
+          <span className="field-error">{errors.segment}</span>
+        )}
       </label>
       <label className="grid gap-2 text-sm font-bold">
         What are you trying to solve?
-        <textarea className="form-field min-h-32" required value={form.problem} onChange={(event) => updateField("problem", event.target.value)} />
-        {errors.problem && <span className="field-error">{errors.problem}</span>}
+        <textarea
+          className="form-field min-h-32"
+          required
+          value={form.problem}
+          onChange={(event) => updateField("problem", event.target.value)}
+        />
+        {errors.problem && (
+          <span className="field-error">{errors.problem}</span>
+        )}
       </label>
-      <button className="button-primary justify-center" disabled={status === "submitting"} type="submit">
+      <button
+        className="button-primary justify-center"
+        disabled={status === "submitting"}
+        type="submit"
+      >
         {status === "submitting" ? "Sending request..." : "Send demo request"}
       </button>
-      {status === "success" && <FlashMessage closeSignal={dismissSignal} type="success" title="Demo request sent" message="The Radeion team has received your request." onDismiss={clearFlash} />}
-      {status === "error" && <FlashMessage closeSignal={dismissSignal} type="error" title="Unable to send request" message={errorMessage} onDismiss={clearFlash} />}
+      {status === "success" && (
+        <FlashMessage
+          closeSignal={dismissSignal}
+          type="success"
+          title="Demo request sent"
+          message="The Radeion team has received your request."
+          onDismiss={clearFlash}
+        />
+      )}
+      {status === "error" && (
+        <FlashMessage
+          closeSignal={dismissSignal}
+          type="error"
+          title="Unable to send request"
+          message={errorMessage}
+          onDismiss={clearFlash}
+        />
+      )}
     </form>
   );
 }
 
-function Field({ error, label, value, onChange, type = "text", required = false }: { error?: string; label: string; value: string; onChange: (value: string) => void; type?: string; required?: boolean }) {
+function Field({
+  error,
+  label,
+  value,
+  onChange,
+  type = "text",
+  required = false,
+}: {
+  error?: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  type?: string;
+  required?: boolean;
+}) {
   return (
     <label className="grid gap-2 text-sm font-bold">
       {label}
-      <input className="form-field" required={required} type={type} value={value} onChange={(event) => onChange(event.target.value)} />
+      <input
+        className="form-field"
+        required={required}
+        type={type}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
       {error && <span className="field-error">{error}</span>}
     </label>
   );

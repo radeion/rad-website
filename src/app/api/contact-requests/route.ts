@@ -18,17 +18,30 @@ export async function POST(request: Request) {
       message: String(body.message ?? "").trim(),
     };
 
-    if (!record.name || !record.email || !record.organization || !record.interest || !record.message) {
-      return NextResponse.json({ error: "All contact form fields are required." }, { status: 400 });
+    if (
+      !record.name ||
+      !record.email ||
+      !record.organization ||
+      !record.interest ||
+      !record.message
+    ) {
+      return NextResponse.json(
+        { error: "All contact form fields are required." },
+        { status: 400 },
+      );
     }
 
     if (!isValidEmail(record.email)) {
-      return NextResponse.json({ error: "Enter a valid work email address." }, { status: 400 });
+      return NextResponse.json(
+        { error: "Enter a valid work email address." },
+        { status: 400 },
+      );
     }
 
     await sendFormEmail({
       subject: "New company contact request",
-      intro: "A visitor submitted the company contact form on the Radeion.ai website.",
+      intro:
+        "A visitor submitted the company contact form on the Radeion.ai website.",
       replyTo: record.email,
       fields: [
         { label: "Name", value: record.name },
@@ -41,7 +54,10 @@ export async function POST(request: Request) {
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Unable to send contact request.";
+    const message =
+      error instanceof Error
+        ? error.message
+        : "Unable to send contact request.";
     console.error("Contact request failed", error);
     return NextResponse.json({ error: message }, { status: 500 });
   }

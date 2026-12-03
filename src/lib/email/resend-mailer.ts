@@ -42,7 +42,9 @@ function buildTextEmail(input: SendFormEmailInput) {
   return [
     input.intro,
     "",
-    ...input.fields.map((field) => `${field.label}: ${field.value || "Not provided"}`),
+    ...input.fields.map(
+      (field) => `${field.label}: ${field.value || "Not provided"}`,
+    ),
   ].join("\n");
 }
 
@@ -91,7 +93,8 @@ export async function sendFormEmail(input: SendFormEmailInput) {
   });
 
   if (response.error) {
-    const errorMessage = response.error.message || "Resend rejected the email request.";
+    const errorMessage =
+      response.error.message || "Resend rejected the email request.";
     console.error("Resend email error", response.error);
     throw new Error(errorMessage);
   }

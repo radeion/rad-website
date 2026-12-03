@@ -4,7 +4,14 @@ import site from "@/data/site.json";
 const siteUrl = "https://www.radeion.ai";
 
 const routes = [
-  "", "/products", "/solutions", "/resources", "/company", "/demo", "/security", "/privacy",
+  "",
+  "/products",
+  "/solutions",
+  "/resources",
+  "/company",
+  "/demo",
+  "/security",
+  "/privacy",
   ...site.products.map(({ slug }) => `/products/${slug}`),
   ...site.solutions.map(({ slug }) => `/solutions/${slug}`),
 ];

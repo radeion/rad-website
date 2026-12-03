@@ -10,7 +10,9 @@ export function generateStaticParams() {
   return site.solutions.map((solution) => ({ slug: solution.slug }));
 }
 
-export async function generateMetadata({ params }: DetailPageProps): Promise<Metadata> {
+export async function generateMetadata({
+  params,
+}: DetailPageProps): Promise<Metadata> {
   const { slug } = await params;
   const solution = site.solutions.find((item) => item.slug === slug);
   if (!solution) notFound();
@@ -30,17 +32,33 @@ export default async function SolutionDetailPage({ params }: DetailPageProps) {
   return (
     <main>
       <section className="section">
-        <SectionIntro eyebrow="Solution" title={solution.name} body={solution.summary} />
+        <SectionIntro
+          eyebrow="Solution"
+          title={solution.name}
+          body={solution.summary}
+        />
         <div className="grid gap-4 md:grid-cols-4">
-          {solution.priorities.map((priority) => <div className="card p-5 font-black" key={priority}>{priority}</div>)}
+          {solution.priorities.map((priority) => (
+            <div className="card p-5 font-black" key={priority}>
+              {priority}
+            </div>
+          ))}
         </div>
         <div className="mt-8 flex gap-3">
-          <Link className="button-primary" href="/demo">Request demo</Link>
-          <Link className="button-secondary" href="/solutions">All solutions</Link>
+          <Link className="button-primary" href="/demo">
+            Request demo
+          </Link>
+          <Link className="button-secondary" href="/solutions">
+            All solutions
+          </Link>
         </div>
       </section>
       <section className="section pt-0">
-        <SectionIntro eyebrow="Relevant modules" title="Product capabilities that support this segment." body="Explore the Radeion platform modules and their capabilities." />
+        <SectionIntro
+          eyebrow="Relevant modules"
+          title="Product capabilities that support this segment."
+          body="Explore the Radeion platform modules and their capabilities."
+        />
         <ProductGrid />
       </section>
     </main>

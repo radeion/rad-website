@@ -43,7 +43,7 @@ export function AnimatedCounter({ value }: { value: string }) {
         requestAnimationFrame(frame);
         observer.disconnect();
       },
-      { threshold: 0.35 }
+      { threshold: 0.35 },
     );
 
     observer.observe(node);
@@ -51,7 +51,10 @@ export function AnimatedCounter({ value }: { value: string }) {
   }, [target]);
 
   return (
-    <span ref={ref} className={settled ? "counter-settled" : "counter-spinning"}>
+    <span
+      ref={ref}
+      className={settled ? "counter-settled" : "counter-spinning"}
+    >
       {display}
       {suffix}
     </span>
