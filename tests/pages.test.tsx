@@ -99,3 +99,25 @@ it("publishes the catalog URLs in the sitemap", () => {
     ]),
   );
 });
+
+it.each([
+  ["products", site.products, Products],
+  ["solutions", site.solutions, Solutions],
+] as const)(
+  "links every %s detail from the homepage, listing, and shared navigation",
+  (group, entries, Listing) => {
+    const pages = [
+      renderToStaticMarkup(<Home />),
+      renderToStaticMarkup(<Listing />),
+      renderToStaticMarkup(<Layout>Page content</Layout>),
+    ];
+    const slugs = entries.map(({ slug }) => slug);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    for (const slug of slugs) {
+      expect(slug).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+      for (const markup of pages) {
+        expect(markup).toContain(`href="/${group}/${slug}"`);
+      }
+    }
+  },
+);
