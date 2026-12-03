@@ -1,0 +1,22 @@
+# Dependencies
+/node_modules/
+
+# Next.js and test output
+/.next/
+/out/
+/build/
+/coverage/
+*.tsbuildinfo
+
+# Local environment and deployment settings
+.env*
+!.env.example
+/.vercel/
+
+# Local form submissions
+/data/demo-requests.json
+
+# Logs and operating system files
+*.log
+.DS_Store
+Thumbs.db
