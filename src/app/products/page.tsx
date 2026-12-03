@@ -1,16 +1,17 @@
-import { ProductGrid, SectionIntro, products } from "@/components/sections";
+import { ProductGrid, SectionIntro } from "@/components/sections";
+import site from "@/data/site.json";
 
 export default function ProductsPage() {
   return (
     <main>
       <section className="section">
-        <SectionIntro eyebrow="Products" title="Healthcare intelligence modules for clinical, financial, and operational teams." body="This page is intentionally written like a normal website page. Update the product text directly here or in the simple products list inside src/components/sections.tsx." />
+        <SectionIntro eyebrow="Products" title="Healthcare intelligence modules for clinical, financial, and operational teams." body="Explore six modules covering risk, clinical decisions, population health, program integrity, care management, and revenue cycle." />
         <ProductGrid />
       </section>
       <section className="section pt-0">
         <div className="grid gap-5">
-          {products.map((product) => (
-            <div className="card p-6" key={product.name}>
+          {site.products.map((product) => (
+            <div className="card p-6" key={product.slug}>
               <p className="text-2xl font-black">{product.name}</p>
               <p className="mt-3 leading-7 text-[var(--muted)]">{product.summary}</p>
               <div className="mt-5 grid gap-3 md:grid-cols-4">

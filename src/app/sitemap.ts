@@ -1,8 +1,13 @@
 import type { MetadataRoute } from "next";
+import site from "@/data/site.json";
 
 const siteUrl = "https://www.radeion.ai";
 
-const routes = ["", "/products", "/solutions", "/resources", "/company", "/demo", "/security", "/privacy"];
+const routes = [
+  "", "/products", "/solutions", "/resources", "/company", "/demo", "/security", "/privacy",
+  ...site.products.map(({ slug }) => `/products/${slug}`),
+  ...site.solutions.map(({ slug }) => `/solutions/${slug}`),
+];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return routes.map((route) => ({

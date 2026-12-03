@@ -1,13 +1,28 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProductGrid, SectionIntro } from "@/components/sections";
 import site from "@/data/site.json";
 
+type DetailPageProps = { params: Promise<{ slug: string }> };
+
 export function generateStaticParams() {
   return site.solutions.map((solution) => ({ slug: solution.slug }));
 }
 
-export default async function SolutionDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: DetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const solution = site.solutions.find((item) => item.slug === slug);
+  if (!solution) notFound();
+
+  return {
+    title: solution.name,
+    description: solution.summary,
+    alternates: { canonical: `/solutions/${slug}` },
+  };
+}
+
+export default async function SolutionDetailPage({ params }: DetailPageProps) {
   const { slug } = await params;
   const solution = site.solutions.find((item) => item.slug === slug);
   if (!solution) notFound();
@@ -25,7 +40,7 @@ export default async function SolutionDetailPage({ params }: { params: Promise<{
         </div>
       </section>
       <section className="section pt-0">
-        <SectionIntro eyebrow="Relevant modules" title="Product capabilities that support this segment." body="The JSON content can later map specific products to each segment as the offering becomes sharper." />
+        <SectionIntro eyebrow="Relevant modules" title="Product capabilities that support this segment." body="Explore the Radeion platform modules and their capabilities." />
         <ProductGrid />
       </section>
     </main>

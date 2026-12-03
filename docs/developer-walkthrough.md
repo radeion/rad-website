@@ -1,6 +1,6 @@
 # Radeion Developer Walkthrough
 
-This project is now structured like a normal static marketing website. There is no central JSON content file and no slug-based dynamic product or solution pages. Edit the page files and simple component files directly.
+Product and solution entries live in `src/data/site.json` and power the homepage cards, listings, navigation, detail pages, and sitemap. Other site copy lives in pages and components.
 
 ## Project Root
 
@@ -51,26 +51,19 @@ src/app/
   api/contact-requests/route.ts Company contact API and email sender
 ```
 
-There are no routes like `/products/[slug]` or `/solutions/[slug]` anymore.
+Detail pages under `/products/[slug]` and `/solutions/[slug]` are generated from the JSON entries.
 
 ## Where To Edit Content
 
 - Home page layout: `src/app/page.tsx`
-- Product page details: `src/app/products/page.tsx`
-- Solution page details: `src/app/solutions/page.tsx`
+- Product and solution content: `src/data/site.json`
 - Company page: `src/app/company/page.tsx`
 - Demo page text: `src/app/demo/page.tsx`
 - Header menu: `src/components/site-header.tsx`
 - Reusable homepage/product/solution sections: `src/components/sections.tsx`
 - Footer text and metadata: `src/app/layout.tsx`
 
-The simple product and solution lists are currently at the top of:
-
-```text
-src/components/sections.tsx
-```
-
-That file exports `products`, `solutions`, `caseStudies`, and `trustItems` as normal TypeScript arrays. They are not JSON. You can edit them directly, or move specific content into the page files later if you want even less sharing.
+Keep existing slugs to preserve detail URLs. Case study and trust copy are in `src/components/sections.tsx`.
 
 ## Components
 
@@ -166,14 +159,14 @@ See `.env.example` for the expected format.
 
 Add or update a product:
 
-1. Open `src/components/sections.tsx`.
+1. Open `src/data/site.json`.
 2. Edit the `products` array.
 3. Open `src/app/products/page.tsx` if you want to adjust the product page layout.
 4. Run `npm run lint`.
 
 Add or update a solution:
 
-1. Open `src/components/sections.tsx`.
+1. Open `src/data/site.json`.
 2. Edit the `solutions` array.
 3. Open `src/app/solutions/page.tsx` if you want to adjust the solution page layout.
 4. Run `npm run lint`.
@@ -181,7 +174,7 @@ Add or update a solution:
 Change header menu:
 
 1. Open `src/components/site-header.tsx`.
-2. Edit `productLinks`, `solutionLinks`, or the menu JSX.
+2. Edit the menu layout or the resource and company links there. Product and solution labels and URLs come from `src/data/site.json`.
 3. Run `npm run lint`.
 
 Change homepage:

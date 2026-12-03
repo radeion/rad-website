@@ -8,7 +8,7 @@ Radeion.ai is a Next.js healthcare intelligence website for a B2B platform inspi
 - TypeScript
 - Tailwind CSS v4
 - CSS-only animation and theme handling
-- Normal page/component-based content with no JSON content dependency
+- Product and solution content shared through `src/data/site.json`
 
 ## Routes
 
@@ -23,7 +23,9 @@ Radeion.ai is a Next.js healthcare intelligence website for a B2B platform inspi
 
 ## Editable Content
 
-Edit content directly in page and component files:
+Edit the `products` and `solutions` arrays in `src/data/site.json` to update the homepage cards, listings, navigation, and detail pages. Keep existing slugs to preserve URLs.
+
+Edit other copy and page layouts in page and component files:
 
 - `src/app/page.tsx`
 - `src/app/products/page.tsx`

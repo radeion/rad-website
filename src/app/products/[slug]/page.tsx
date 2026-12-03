@@ -1,13 +1,28 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DashboardMockup, SectionIntro } from "@/components/sections";
 import site from "@/data/site.json";
 
+type DetailPageProps = { params: Promise<{ slug: string }> };
+
 export function generateStaticParams() {
   return site.products.map((product) => ({ slug: product.slug }));
 }
 
-export default async function ProductDetailPage({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: DetailPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const product = site.products.find((item) => item.slug === slug);
+  if (!product) notFound();
+
+  return {
+    title: product.name,
+    description: product.summary,
+    alternates: { canonical: `/products/${slug}` },
+  };
+}
+
+export default async function ProductDetailPage({ params }: DetailPageProps) {
   const { slug } = await params;
   const product = site.products.find((item) => item.slug === slug);
   if (!product) notFound();

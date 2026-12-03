@@ -1,67 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { AnimatedCounter } from "@/components/animated-counter";
-
-export const products = [
-  {
-    name: "Risk Analytics",
-    summary: "Risk scoring, documentation review, and performance intelligence for value-based care teams.",
-    features: ["Risk score simulation", "Coding gap prioritization", "Documentation confidence review", "ACO and Medicare Advantage views"],
-  },
-  {
-    name: "Clinical Decision Support",
-    summary: "Evidence-aligned order sets, care pathways, and next-best-action prompts for clinical teams.",
-    features: ["Evidence map builder", "Care pathway library", "Clinical policy search", "Review and approval workflow"],
-  },
-  {
-    name: "Population Health",
-    summary: "Dashboards that identify cohorts, gaps in care, utilization patterns, and quality trends.",
-    features: ["Chronic cohort builder", "Quality measure hub", "Utilization explorer", "Outreach prioritization"],
-  },
-  {
-    name: "Fraud, Waste & Abuse Detection",
-    summary: "Explainable anomaly detection for claims, billing patterns, and provider network behavior.",
-    features: ["Claims anomaly scoring", "Peer group benchmarking", "Investigation workspace", "Audit packet exports"],
-  },
-  {
-    name: "Care Management",
-    summary: "Care-team worklists, chronic condition tracking, and intervention orchestration.",
-    features: ["Intervention planner", "Medication reconciliation view", "Condition timeline", "Team handoff notes"],
-  },
-  {
-    name: "Revenue Cycle Analytics",
-    summary: "Denial trends, prior authorization intelligence, and reimbursement performance visibility.",
-    features: ["Denial analytics", "Authorization workflow metrics", "Contract variance review", "Billing documentation insights"],
-  },
-];
-
-export const solutions = [
-  {
-    name: "Payers & Health Plans",
-    summary: "Improve risk, quality, network, utilization, and program integrity decisions across health plan operations.",
-    priorities: ["Risk adjustment confidence", "FWA detection", "Utilization transparency", "Member quality programs"],
-  },
-  {
-    name: "Health Systems & Hospitals",
-    summary: "Support clinical decision-making, quality programs, documentation, and operational review across care settings.",
-    priorities: ["Clinical decision support", "Care pathway governance", "Revenue cycle visibility", "Quality improvement"],
-  },
-  {
-    name: "ACOs & Value-Based Care",
-    summary: "Coordinate performance across attributed lives, risk contracts, care gaps, and provider engagement.",
-    priorities: ["Attributed population views", "Care gap closure", "Risk and quality alignment", "Provider performance analytics"],
-  },
-  {
-    name: "Self-Insured Employers",
-    summary: "Understand healthcare spend, program performance, and workforce health trends without direct patient engagement.",
-    priorities: ["Cost trend intelligence", "Benefit program performance", "Population health insights", "Vendor evaluation"],
-  },
-  {
-    name: "Government & Medicaid",
-    summary: "Modernize public program analytics with governed workflows, transparent quality measurement, and audit-ready reporting.",
-    priorities: ["Program integrity", "Quality reporting", "Medicaid analytics", "Policy-aligned review"],
-  },
-];
+import site from "@/data/site.json";
 
 export const caseStudies = [
   {
@@ -195,8 +135,8 @@ export function MetricsStrip() {
 export function ProductGrid() {
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {products.map((product) => (
-        <div className="product-card card group p-6 transition hover:-translate-y-1 hover:border-[var(--primary)]" key={product.name}>
+      {site.products.map((product) => (
+        <Link href={`/products/${product.slug}`} className="product-card card group p-6 transition hover:-translate-y-1 hover:border-[var(--primary)]" key={product.slug}>
           <span className="product-glow" />
           <p className="text-xl font-black">{product.name}</p>
           <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{product.summary}</p>
@@ -205,7 +145,7 @@ export function ProductGrid() {
               <span className="rounded-md bg-[var(--surface-strong)] px-3 py-2 text-xs font-bold text-[var(--muted)]" key={feature}>{feature}</span>
             ))}
           </div>
-        </div>
+        </Link>
       ))}
     </div>
   );
@@ -214,14 +154,14 @@ export function ProductGrid() {
 export function SolutionGrid() {
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-      {solutions.map((solution) => (
-        <div className="solution-card card p-6 transition hover:-translate-y-1 hover:border-[var(--primary)]" key={solution.name}>
+      {site.solutions.map((solution) => (
+        <Link href={`/solutions/${solution.slug}`} className="solution-card card p-6 transition hover:-translate-y-1 hover:border-[var(--primary)]" key={solution.slug}>
           <p className="text-xl font-black">{solution.name}</p>
           <p className="mt-3 text-sm leading-6 text-[var(--muted)]">{solution.summary}</p>
           <div className="mt-5 flex flex-wrap gap-2">
             {solution.priorities.slice(0, 2).map((priority) => <span className="rounded-md bg-[var(--surface-strong)] px-2 py-1 text-xs font-bold text-[var(--muted)]" key={priority}>{priority}</span>)}
           </div>
-        </div>
+        </Link>
       ))}
     </div>
   );

@@ -1,30 +1,28 @@
 import Image from "next/image";
 import Link from "next/link";
-import { MobileMenu } from "@/components/mobile-menu";
+import { MobileMenu, type MenuItem } from "@/components/mobile-menu";
 import { ThemeToggle } from "@/components/theme-toggle";
 
-const productLinks = [
-  "Risk Analytics",
-  "Clinical Decision Support",
-  "Population Health",
-  "Fraud, Waste & Abuse",
-  "Care Management",
-  "Revenue Cycle Analytics",
-];
+import site from "@/data/site.json";
 
-const solutionLinks = [
-  "Payers & Health Plans",
-  "Health Systems & Hospitals",
-  "ACOs & Value-Based Care",
-  "Self-Insured Employers",
-  "Government & Medicaid",
+const productLinks = site.products.map(({ name, slug }) => ({ label: name, href: `/products/${slug}` }));
+const solutionLinks = site.solutions.map(({ name, slug }) => ({ label: name, href: `/solutions/${slug}` }));
+const resourceLinks = [
+  { label: "Resource center", href: "/resources" },
+  { label: "Security", href: "/security" },
+  { label: "Privacy", href: "/privacy" },
+];
+const companyLinks = [
+  { label: "Company overview", href: "/company" },
+  { label: "Contact", href: "/company#contact" },
+  { label: "Request demo", href: "/demo" },
 ];
 
 const mobileGroups = [
   { title: "Products", href: "/products", items: productLinks },
   { title: "Solutions", href: "/solutions", items: solutionLinks },
-  { title: "Resources", href: "/resources", items: ["Resource center", "Security", "Privacy"] },
-  { title: "Company", href: "/company", items: ["Company overview", "Contact", "Request demo"] },
+  { title: "Resources", href: "/resources", items: resourceLinks },
+  { title: "Company", href: "/company", items: companyLinks },
 ];
 
 export function SiteHeader() {
@@ -40,22 +38,22 @@ export function SiteHeader() {
 
           <div className="nav-group">
             <Link className="nav-trigger" href="/products">Products <span aria-hidden>▾</span></Link>
-            <MegaMenu title="Products" kicker="Intelligence modules" href="/products" items={productLinks} />
+            <MegaMenu title="Products" kicker="Intelligence modules" items={productLinks} />
           </div>
 
           <div className="nav-group">
             <Link className="nav-trigger" href="/solutions">Solutions <span aria-hidden>▾</span></Link>
-            <MegaMenu title="Solutions" kicker="By organization" href="/solutions" items={solutionLinks} />
+            <MegaMenu title="Solutions" kicker="By organization" items={solutionLinks} />
           </div>
 
           <div className="nav-group">
             <Link className="nav-trigger" href="/resources">Resources <span aria-hidden>▾</span></Link>
-            <MegaMenu title="Resources" kicker="Research and trust" href="/resources" items={["Resource center", "Security", "Privacy"]} />
+            <MegaMenu title="Resources" kicker="Research and trust" items={resourceLinks} />
           </div>
 
           <div className="nav-group">
             <Link className="nav-trigger" href="/company">Company <span aria-hidden>▾</span></Link>
-            <MegaMenu title="Company" kicker="About Radeion" href="/company" items={["Company overview", "Contact", "Request demo"]} />
+            <MegaMenu title="Company" kicker="About Radeion" items={companyLinks} />
           </div>
         </nav>
 
@@ -71,34 +69,22 @@ export function SiteHeader() {
   );
 }
 
-function MegaMenu({ title, kicker, href, items }: { title: string; kicker: string; href: string; items: string[] }) {
+function MegaMenu({ title, kicker, items }: { title: string; kicker: string; items: MenuItem[] }) {
   return (
     <div className="mega-menu">
       <div className="mega-menu-inner">
         <div className="mega-menu-panel">
           <p className="eyebrow">{kicker}</p>
           <p className="mt-3 text-2xl font-black">{title}</p>
-          <p className="mt-3 text-sm leading-6 text-[var(--muted)]">
-            Open the main page for full details, then update sections directly in the page files.
-          </p>
         </div>
         <div className="mega-menu-links">
           {items.map((item) => (
-            <Link className="mega-menu-link" href={getMenuHref(item, href)} key={item}>
-              <span className="font-black">{item}</span>
-              <span className="mt-1 block text-xs leading-5 text-[var(--muted)]">View this section on the main {title.toLowerCase()} page.</span>
+            <Link className="mega-menu-link" href={item.href} key={item.href}>
+              <span className="font-black">{item.label}</span>
             </Link>
           ))}
         </div>
       </div>
     </div>
   );
-}
-
-function getMenuHref(item: string, fallbackHref: string) {
-  if (item === "Security") return "/security";
-  if (item === "Privacy") return "/privacy";
-  if (item === "Request demo") return "/demo";
-  if (item === "Contact") return "/company#contact";
-  return fallbackHref;
 }

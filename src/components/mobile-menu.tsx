@@ -3,10 +3,15 @@
 import Link from "next/link";
 import { useState } from "react";
 
+export type MenuItem = {
+  label: string;
+  href: string;
+};
+
 type MobileMenuGroup = {
   title: string;
   href: string;
-  items: string[];
+  items: MenuItem[];
 };
 
 export function MobileMenu({ groups }: { groups: MobileMenuGroup[] }) {
@@ -39,8 +44,8 @@ export function MobileMenu({ groups }: { groups: MobileMenuGroup[] }) {
                 <div className="mobile-submenu">
                   <Link className="mobile-submenu-main" href={group.href} onClick={closeMenu}>Open {group.title}</Link>
                   {group.items.map((item) => (
-                    <Link className="mobile-submenu-link" href={getMobileHref(item, group.href)} onClick={closeMenu} key={item}>
-                      {item}
+                    <Link className="mobile-submenu-link" href={item.href} onClick={closeMenu} key={item.href}>
+                      {item.label}
                     </Link>
                   ))}
                 </div>
@@ -53,12 +58,4 @@ export function MobileMenu({ groups }: { groups: MobileMenuGroup[] }) {
       )}
     </div>
   );
-}
-
-function getMobileHref(item: string, fallbackHref: string) {
-  if (item === "Security") return "/security";
-  if (item === "Privacy") return "/privacy";
-  if (item === "Request demo") return "/demo";
-  if (item === "Contact") return "/company#contact";
-  return fallbackHref;
 }
