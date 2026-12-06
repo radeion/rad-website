@@ -1,11 +1,19 @@
+import { pageMetadata } from "@/lib/seo";
 import { SectionIntro, SolutionGrid } from "@/components/sections";
 import site from "@/data/site.json";
+
+export const metadata = pageMetadata(
+  "/solutions",
+  "Healthcare Analytics Solutions",
+  "Explore analytics and review workflows for health plans, health systems, ACOs, employers, and public programs.",
+);
 
 export default function SolutionsPage() {
   return (
     <main>
       <section className="section">
         <SectionIntro
+          heading="h1"
           eyebrow="Solutions"
           title="Segment-specific views for enterprise healthcare buyers."
           body="Explore how Radeion supports health plans, health systems, ACOs, employers, and public programs."

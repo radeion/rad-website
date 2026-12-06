@@ -1,9 +1,18 @@
+import { pageMetadata } from "@/lib/seo";
 import { SectionIntro } from "@/components/sections";
+
+export const metadata = pageMetadata(
+  "/privacy",
+  "Privacy",
+  "Read Radeion’s preliminary privacy information.",
+  false,
+);
 
 export default function PrivacyPage() {
   return (
     <main className="section">
       <SectionIntro
+        heading="h1"
         eyebrow="Privacy"
         title="Privacy policy placeholder."
         body="This page gives the product a visible privacy surface while legal, HIPAA, BAA, and data-processing language are reviewed."

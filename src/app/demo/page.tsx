@@ -1,11 +1,19 @@
+import { pageMetadata } from "@/lib/seo";
 import { DemoForm } from "@/components/demo-form";
 import { SectionIntro } from "@/components/sections";
+
+export const metadata = pageMetadata(
+  "/demo",
+  "Request a Healthcare Analytics Demo",
+  "Tell Radeion about your organization and the healthcare workflow you’d like to explore in a demo.",
+);
 
 export default function DemoPage() {
   return (
     <main className="section grid gap-10 lg:grid-cols-[0.85fr_1.15fr]">
       <div>
         <SectionIntro
+          heading="h1"
           eyebrow="Demo"
           title="See how Radeion would fit your organization"
           body="Share the workflow you want to improve. The form sends the request to the Radeion team and also keeps a local development copy for review."

@@ -1,9 +1,18 @@
+import { pageMetadata } from "@/lib/seo";
 import { SectionIntro, TrustGrid } from "@/components/sections";
+
+export const metadata = pageMetadata(
+  "/security",
+  "Security and Compliance",
+  "Read an overview of Radeion’s planned security, governance, and interoperability controls.",
+  false,
+);
 
 export default function SecurityPage() {
   return (
     <main className="section">
       <SectionIntro
+        heading="h1"
         eyebrow="Security"
         title="Security and compliance scaffold."
         body="This page is intentionally prepared early so Radeion can document controls as the product, policies, and certifications mature."
