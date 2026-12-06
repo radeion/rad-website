@@ -3,6 +3,8 @@ import { Geist, Geist_Mono } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
+import { GoogleAnalytics } from "@/components/google-analytics";
+import { siteImageUrl, siteUrl } from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -36,9 +38,7 @@ window.addEventListener("popstate", function () {
 });
 `;
 
-const siteUrl = "https://www.radeion.ai";
 const siteHomeUrl = `${siteUrl}/`;
-const siteImageUrl = `${siteUrl}/radeion-wordmark.png`;
 const siteDescription =
   "Radeion.ai helps healthcare enterprises unify clinical decision support, AI evaluation workflows, quality assurance, risk intelligence, and governed automation across payer, provider, ACO, employer, and public-sector teams.";
 
@@ -51,7 +51,6 @@ const structuredData = [
     logo: siteImageUrl,
     description: siteDescription,
     slogan: "Radiant Intelligence in Action",
-    sameAs: [siteHomeUrl],
   },
   {
     "@context": "https://schema.org",
@@ -99,26 +98,6 @@ export const metadata: Metadata = {
     template: "%s | Radeion.ai",
   },
   description: siteDescription,
-  keywords: [
-    "Radeion.ai",
-    "healthcare intelligence platform",
-    "healthcare AI platform",
-    "clinical decision support",
-    "risk analytics",
-    "AI evaluations healthcare",
-    "quality assurance automation",
-    "healthcare data quality",
-    "population health analytics",
-    "healthcare workflow automation",
-    "payer analytics",
-    "provider analytics",
-    "ACO analytics",
-    "value based care",
-    "healthcare compliance automation",
-    "revenue cycle analytics",
-    "FHIR healthcare platform",
-    "enterprise healthcare SaaS",
-  ],
   authors: [{ name: "Radeion.ai" }],
   creator: "Radeion.ai",
   publisher: "Radeion.ai",
@@ -128,46 +107,10 @@ export const metadata: Metadata = {
     "Enterprise healthcare artificial intelligence, clinical decision support, data quality, and automation platform",
   abstract:
     "Enterprise B2B healthcare intelligence for clinical decision support, AI evaluations, risk insight, quality assurance, and governed automation.",
-  alternates: {
-    canonical: siteHomeUrl,
-  },
   icons: {
     icon: [{ url: "/icon.png", type: "image/png" }],
     shortcut: "/icon.png",
     apple: "/apple-icon.png",
-  },
-  openGraph: {
-    type: "website",
-    locale: "en_US",
-    url: siteHomeUrl,
-    siteName: "Radeion.ai",
-    title: "Radeion.ai | Healthcare AI Intelligence and Quality Automation",
-    description: siteDescription,
-    images: [
-      {
-        url: siteImageUrl,
-        width: 1393,
-        height: 282,
-        alt: "Radeion.ai healthcare intelligence platform",
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Radeion.ai | Healthcare AI Intelligence and Quality Automation",
-    description: siteDescription,
-    images: [siteImageUrl],
-  },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
   },
   formatDetection: {
     email: false,
@@ -176,7 +119,6 @@ export const metadata: Metadata = {
   },
   other: {
     "business:contact_data:website": siteHomeUrl,
-    "canonical:domain": siteHomeUrl,
     industry: "Healthcare Technology",
     "product:type": "Enterprise SaaS",
   },
@@ -255,6 +197,7 @@ export default function RootLayout({
             </div>
           </div>
         </footer>
+        <GoogleAnalytics />
       </body>
     </html>
   );

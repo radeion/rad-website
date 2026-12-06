@@ -1,11 +1,19 @@
+import { pageMetadata } from "@/lib/seo";
 import { ContactForm } from "@/components/contact-form";
 import { SectionIntro, TrustGrid } from "@/components/sections";
+
+export const metadata = pageMetadata(
+  "/company",
+  "About Radeion",
+  "Learn about Radeion’s approach to healthcare intelligence and contact the team about collaboration or a platform evaluation.",
+);
 
 export default function CompanyPage() {
   return (
     <main>
       <section className="section">
         <SectionIntro
+          heading="h1"
           eyebrow="Company"
           title="Radeion is being built for future-safe healthcare intelligence."
           body="The company direction combines enterprise SaaS discipline, premium consulting clarity, and AI-data depth for organizations that need quality-assured healthcare decisions."

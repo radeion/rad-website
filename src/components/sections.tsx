@@ -273,17 +273,19 @@ export function SectionIntro({
   eyebrow,
   title,
   body,
+  heading: Heading = "h2",
 }: {
   eyebrow: string;
   title: string;
   body: string;
+  heading?: "h1" | "h2";
 }) {
   return (
     <div className="mb-10 max-w-3xl">
       <p className="eyebrow">{eyebrow}</p>
-      <h2 className="mt-4 text-4xl font-black leading-tight md:text-5xl">
+      <Heading className="mt-4 text-4xl font-black leading-tight md:text-5xl">
         {title}
-      </h2>
+      </Heading>
       <p className="mt-4 text-lg leading-8 text-[var(--muted)]">{body}</p>
     </div>
   );

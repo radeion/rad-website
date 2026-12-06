@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import {
   CaseStudyCards,
   Hero,
@@ -9,6 +10,12 @@ import {
   TrustGrid,
 } from "@/components/sections";
 import Link from "next/link";
+
+export const metadata = pageMetadata(
+  "/",
+  "Healthcare AI and Analytics Platform",
+  "Radeion brings clinical decision support, risk analytics, quality assurance, and governed AI workflows together for healthcare organizations.",
+);
 
 export default function Home() {
   return (

@@ -1,11 +1,19 @@
+import { pageMetadata } from "@/lib/seo";
 import { ProductGrid, SectionIntro } from "@/components/sections";
 import site from "@/data/site.json";
+
+export const metadata = pageMetadata(
+  "/products",
+  "Healthcare Analytics Products",
+  "Explore Radeion modules for risk analytics, clinical decision support, population health, program integrity, care management, and revenue cycle.",
+);
 
 export default function ProductsPage() {
   return (
     <main>
       <section className="section">
         <SectionIntro
+          heading="h1"
           eyebrow="Products"
           title="Healthcare intelligence modules for clinical, financial, and operational teams."
           body="Explore six modules covering risk, clinical decisions, population health, program integrity, care management, and revenue cycle."

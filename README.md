@@ -77,6 +77,12 @@ npm run build
 
 ## Quality checks
 
+### Google Analytics
+
+To enable GA4, add `GOOGLE_ANALYTICS_ID` with the web data stream's `G-...` measurement ID to the production build environment and redeploy. An unset or invalid value leaves analytics off. Use this integration as the site's only Google tag and use Enhanced Measurement for browser-history page views. Disable GA4's Form interactions setting and review the site's privacy notice and any required consent controls before enabling the tag.
+
+### Development checks
+
 Use Node.js 24 LTS for local development and CI. Run `npm ci` to install the locked dependencies.
 
 - `npm run check` runs ESLint, Prettier, TypeScript, and the coverage suite.

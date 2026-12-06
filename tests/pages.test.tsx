@@ -37,7 +37,9 @@ it.each([
   [Security, "Security"],
   [Solutions, "Payers"],
 ] as const)("renders a public page with expected content", (Page, content) => {
-  expect(renderToStaticMarkup(<Page />)).toContain(content);
+  const markup = renderToStaticMarkup(<Page />);
+  expect(markup).toContain(content);
+  expect(markup.match(/<h1(?:\s|>)/g)).toHaveLength(1);
 });
 
 it("renders the shared navigation, theme setup, footer, and page wrapper", () => {
@@ -70,11 +72,12 @@ it.each([
     for (const { name, slug, summary } of entries) {
       const props = { params: Promise.resolve({ slug }) };
       const markup = renderToStaticMarkup(await Page(props));
+      expect(markup.match(/<h1(?:\s|>)/g)).toHaveLength(1);
       expect(markup).toContain(name.replaceAll("&", "&amp;"));
       expect(await metadataFor(props)).toMatchObject({
         title: name,
         description: summary,
-        alternates: { canonical: `/${group}/${slug}` },
+        alternates: { canonical: `https://www.radeion.ai/${group}/${slug}` },
       });
     }
     const missing = { params: Promise.resolve({ slug: "missing" }) };
@@ -90,7 +93,7 @@ it("publishes the catalog URLs in the sitemap", () => {
   const base = new URL(metadata.metadataBase!).origin;
   expect(robots().sitemap).toBe(base + "/sitemap.xml");
   expect(entries).toHaveLength(
-    8 + site.products.length + site.solutions.length,
+    6 + site.products.length + site.solutions.length,
   );
   expect(entries.map(({ url }) => url)).toEqual(
     expect.arrayContaining([

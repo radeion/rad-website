@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,11 +18,7 @@ export async function generateMetadata({
   const solution = site.solutions.find((item) => item.slug === slug);
   if (!solution) notFound();
 
-  return {
-    title: solution.name,
-    description: solution.summary,
-    alternates: { canonical: `/solutions/${slug}` },
-  };
+  return pageMetadata(`/solutions/${slug}`, solution.name, solution.summary);
 }
 
 export default async function SolutionDetailPage({ params }: DetailPageProps) {
@@ -33,6 +30,7 @@ export default async function SolutionDetailPage({ params }: DetailPageProps) {
     <main>
       <section className="section">
         <SectionIntro
+          heading="h1"
           eyebrow="Solution"
           title={solution.name}
           body={solution.summary}

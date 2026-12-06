@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -17,11 +18,7 @@ export async function generateMetadata({
   const product = site.products.find((item) => item.slug === slug);
   if (!product) notFound();
 
-  return {
-    title: product.name,
-    description: product.summary,
-    alternates: { canonical: `/products/${slug}` },
-  };
+  return pageMetadata(`/products/${slug}`, product.name, product.summary);
 }
 
 export default async function ProductDetailPage({ params }: DetailPageProps) {
@@ -34,6 +31,7 @@ export default async function ProductDetailPage({ params }: DetailPageProps) {
       <section className="section grid gap-10 lg:grid-cols-[0.9fr_1.1fr]">
         <div>
           <SectionIntro
+            heading="h1"
             eyebrow="Product"
             title={product.name}
             body={product.summary}
