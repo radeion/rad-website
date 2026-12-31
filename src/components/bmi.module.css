@@ -1,0 +1,419 @@
+.section {
+  margin-inline: auto;
+  max-width: 1180px;
+  padding: 0 24px 64px;
+}
+
+.grid {
+  display: grid;
+  gap: 18px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.card {
+  animation: bmi-card-enter 640ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 18px;
+  position: relative;
+  transition:
+    transform 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.card:nth-child(2) {
+  animation-delay: 110ms;
+}
+
+.card:nth-child(3) {
+  animation-delay: 220ms;
+}
+
+.card:hover {
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--line));
+  box-shadow: 0 20px 48px color-mix(in srgb, var(--primary) 16%, transparent);
+  transform: translateY(-3px);
+}
+
+.card::before {
+  background: linear-gradient(
+    90deg,
+    var(--primary),
+    var(--accent),
+    transparent
+  );
+  content: "";
+  height: 2px;
+  inset: 0 0 auto 0;
+  opacity: 0.72;
+  position: absolute;
+  z-index: 2;
+}
+
+.orbit {
+  background: conic-gradient(
+    from 90deg,
+    var(--primary),
+    transparent,
+    var(--accent),
+    transparent,
+    var(--primary)
+  );
+  border-radius: 999px;
+  filter: blur(32px);
+  height: 140px;
+  opacity: 0.18;
+  pointer-events: none;
+  position: absolute;
+  right: -54px;
+  top: -54px;
+  width: 140px;
+  z-index: 0;
+}
+
+.cardHeader {
+  align-items: flex-start;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.eyebrow {
+  color: var(--primary);
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.05em;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.title {
+  color: var(--foreground);
+  font-size: 1.05rem;
+  font-weight: 900;
+  line-height: 1.25;
+  margin: 4px 0 0;
+}
+
+.badge {
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent);
+  border-radius: 6px;
+  color: var(--accent);
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 900;
+  padding: 5px 9px;
+  white-space: nowrap;
+}
+
+.kpiStrip {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 12px;
+  position: relative;
+  z-index: 1;
+}
+
+.kpiBox {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 8px 10px;
+}
+
+.kpiLabel {
+  color: var(--muted);
+  font-size: 0.64rem;
+  font-weight: 800;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.kpiValue {
+  color: var(--foreground);
+  font-size: 0.9rem;
+  font-weight: 900;
+  line-height: 1.2;
+  margin: 3px 0 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.kpiAccent {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.chartFrame {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-top: 12px;
+  overflow: hidden;
+  padding: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.svg {
+  display: block;
+  height: auto;
+  width: 100%;
+}
+
+.cardFooter {
+  align-items: center;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 0.72rem;
+  font-weight: 700;
+  gap: 6px 12px;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.highlightPill {
+  color: var(--success);
+  font-weight: 800;
+}
+
+/* Variant 1: Vertical Bar Graph animations */
+.barRect {
+  animation: bmi-bar-rise 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  transform-box: fill-box;
+  transform-origin: bottom center;
+}
+
+.barDelay1 {
+  animation-delay: 80ms;
+}
+
+.barDelay2 {
+  animation-delay: 180ms;
+}
+
+.barDelay3 {
+  animation-delay: 280ms;
+}
+
+.barDelay4 {
+  animation-delay: 380ms;
+}
+
+.barBadgeFloat {
+  animation: bmi-float 2800ms ease-in-out 1000ms infinite;
+}
+
+.barLabelFade {
+  animation: bmi-fade-in 500ms ease 650ms both;
+}
+
+/* Variant 2: Continuous Live Trend Line Chart animations */
+.lineScrollTrack {
+  animation: bmi-line-scroll var(--line-scroll-duration, 2400ms) linear forwards;
+  will-change: transform;
+}
+
+.lineFlowGlow {
+  animation: bmi-line-flow 2200ms linear infinite;
+}
+
+.lineBeacon {
+  animation: bmi-beacon-pulse 1800ms ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lineLiveDot {
+  animation: bmi-live-blink 1400ms ease-in-out infinite;
+}
+
+.lineTooltip {
+  animation: bmi-float 3000ms ease-in-out infinite;
+}
+
+/* Variant 3: Donut Chart animations */
+.donutSegment {
+  animation: bmi-donut-draw 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.donutOrbit {
+  animation: bmi-orbit-spin 28s linear infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.donutCenter {
+  animation: bmi-fade-in 650ms ease 420ms both;
+}
+
+@keyframes bmi-card-enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes bmi-bar-rise {
+  from {
+    opacity: 0.3;
+    transform: scaleY(0.1);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes bmi-line-scroll {
+  from {
+    transform: translateX(0px);
+  }
+  to {
+    transform: translateX(var(--line-scroll-step, -52.8px));
+  }
+}
+
+@keyframes bmi-line-flow {
+  from {
+    stroke-dashoffset: 318;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bmi-live-blink {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes bmi-donut-draw {
+  from {
+    opacity: 0.25;
+    stroke-dashoffset: var(--donut-circumference);
+  }
+  to {
+    opacity: 1;
+    stroke-dashoffset: var(--donut-target-offset);
+  }
+}
+
+@keyframes bmi-dot-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes bmi-beacon-pulse {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.75);
+  }
+}
+
+@keyframes bmi-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes bmi-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes bmi-orbit-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .section {
+    padding: 0 18px 48px;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .barRect,
+  .barBadgeFloat,
+  .barLabelFade,
+  .lineScrollTrack,
+  .lineFlowGlow,
+  .lineBeacon,
+  .lineLiveDot,
+  .lineTooltip,
+  .donutSegment,
+  .donutOrbit,
+  .donutCenter {
+    animation-delay: 0ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+  }
+
+  .lineScrollTrack {
+    transform: translateX(0px) !important;
+  }
+}
